@@ -1,0 +1,35 @@
+@if (jobsStore.selectedJob(); as job) {
+  <div class="job-detail-page">
+    <header class="detail-header">
+      <a mat-icon-button routerLink="/jobs" aria-label="Back to jobs">
+        <mat-icon>arrow_back</mat-icon>
+      </a>
+      <h2>{{ job.title }}</h2>
+    </header>
+
+    <mat-card class="info-card">
+      <mat-card-content>
+        <div class="price-row">
+          <span class="price">GHS {{ job.price }}</span>
+          @if (job.urgency === 'urgent') {
+            <mat-chip>Urgent</mat-chip>
+          }
+          <mat-chip>{{ job.category }}</mat-chip>
+        </div>
+
+        <p class="description">{{ job.description }}</p>
+
+        <p class="status">Status: <strong>{{ job.status }}</strong></p>
+      </mat-card-content>
+    </mat-card>
+
+    <section class="matches-section">
+      <h3>Suggested Workers</h3>
+      <app-match-suggestions [jobId]="job.id" />
+    </section>
+  </div>
+} @else {
+  <div class="centered">
+    <mat-spinner diameter="40" />
+  </div>
+}

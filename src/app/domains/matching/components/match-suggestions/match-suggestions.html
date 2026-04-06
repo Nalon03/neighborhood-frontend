@@ -1,0 +1,35 @@
+@if (loading()) {
+  <div class="centered"><mat-spinner diameter="32" /></div>
+} @else if (matches().length === 0) {
+  <p class="no-matches">AI matching in progress… check back shortly.</p>
+} @else {
+  <ul class="match-list" role="list">
+    @for (match of matches(); track match.worker.id) {
+      <li>
+        <mat-card class="match-card">
+          <mat-card-header>
+            <app-user-avatar matCardAvatar [name]="match.worker.name" [photoUrl]="match.worker.photoUrl" />
+            <mat-card-title>{{ match.worker.name }}</mat-card-title>
+            <mat-card-subtitle>
+              <app-rating-stars [stars]="match.worker.rating" size="sm" />
+            </mat-card-subtitle>
+          </mat-card-header>
+
+          <mat-card-content>
+            @if (match.worker.distanceM !== undefined) {
+              <app-distance-badge [distanceM]="match.worker.distanceM" />
+            }
+            <span class="score">{{ (match.score * 100).toFixed(0) }}% match</span>
+          </mat-card-content>
+
+          <mat-card-actions>
+            <button mat-flat-button [routerLink]="['/workers', match.worker.id]">
+              View Profile
+            </button>
+            <button mat-button routerLink="/chat">Message</button>
+          </mat-card-actions>
+        </mat-card>
+      </li>
+    }
+  </ul>
+}

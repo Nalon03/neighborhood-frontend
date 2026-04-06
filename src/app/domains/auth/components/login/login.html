@@ -1,0 +1,35 @@
+<div class="login-container">
+  <h1 class="headline">
+    Welcome to<br />
+    <strong>NeighbourhoodLink</strong>
+  </h1>
+  <p class="subtitle">Find trusted helpers in your neighborhood</p>
+
+  <form (ngSubmit)="onSubmit()" #loginForm="ngForm">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Phone Number</mat-label>
+      <input
+        matInput
+        type="tel"
+        [(ngModel)]="phoneNumber"
+        name="phone"
+        placeholder="+233 XX XXX XXXX"
+        required />
+    </mat-form-field>
+
+    @if (authStore.error()) {
+      <p class="error-msg" role="alert">{{ authStore.error() }}</p>
+    }
+
+    <button
+      mat-flat-button
+      type="submit"
+      [disabled]="authStore.loading() || !phoneNumber">
+      {{ authStore.loading() ? 'Sending code…' : 'Continue' }}
+    </button>
+  </form>
+
+  <p class="register-link">
+    New here? <a routerLink="/auth/register">Create an account</a>
+  </p>
+</div>

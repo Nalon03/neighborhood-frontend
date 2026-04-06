@@ -1,0 +1,30 @@
+@if (authStore.user(); as user) {
+  <div class="profile-page">
+    <header class="profile-header">
+      <app-user-avatar [name]="user.name" [photoUrl]="user.photoUrl" [size]="72" />
+      <div class="user-info">
+        <h2>{{ user.name }}</h2>
+        <p class="role-badge" [class.worker]="user.role === 'worker'">
+          {{ user.role === 'worker' ? 'Worker' : 'Customer' }}
+        </p>
+        <p class="neighborhood">
+          <mat-icon class="inline-icon">location_on</mat-icon>
+          {{ user.neighborhood }}
+        </p>
+      </div>
+    </header>
+
+    <mat-divider />
+
+    <section class="actions">
+      <button mat-stroked-button>
+        <mat-icon>edit</mat-icon>
+        Edit Profile
+      </button>
+      <button mat-stroked-button color="warn" (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        Sign Out
+      </button>
+    </section>
+  </div>
+}

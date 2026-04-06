@@ -1,0 +1,43 @@
+<div class="worker-list-page">
+  <h2>Available Workers</h2>
+
+  @if (workersService.loading()) {
+    <div class="centered"><mat-spinner diameter="40" /></div>
+  } @else if (workersService.availableWorkers().length === 0) {
+    <div class="empty-state">
+      <mat-icon>person_off</mat-icon>
+      <p>No workers available nearby right now.</p>
+    </div>
+  } @else {
+    <ul class="worker-cards" role="list">
+      @for (worker of workersService.nearbyWorkers(); track worker.id) {
+        <li>
+          <mat-card class="worker-card" [routerLink]="['/workers', worker.id]">
+            <mat-card-header>
+              <app-user-avatar matCardAvatar [name]="worker.name" [photoUrl]="worker.photoUrl" />
+              <mat-card-title>{{ worker.name }}</mat-card-title>
+              <mat-card-subtitle>
+                <app-rating-stars [stars]="worker.rating" />
+                ({{ worker.reviewCount }})
+              </mat-card-subtitle>
+            </mat-card-header>
+
+            <mat-card-content>
+              <div class="skills-row">
+                @for (skill of worker.skills; track skill) {
+                  <app-skill-chip [skill]="skill" />
+                }
+              </div>
+              <div class="meta-row">
+                @if (worker.distanceM !== undefined) {
+                  <app-distance-badge [distanceM]="worker.distanceM" />
+                }
+                <span class="completion">{{ (worker.completionRate * 100).toFixed(0) }}% done</span>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </li>
+      }
+    </ul>
+  }
+</div>

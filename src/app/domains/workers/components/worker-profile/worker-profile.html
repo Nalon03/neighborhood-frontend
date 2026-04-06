@@ -1,0 +1,45 @@
+@if (workersStore.selectedWorker(); as worker) {
+  <div class="worker-profile-page">
+    <header class="profile-header">
+      <a mat-icon-button routerLink="/workers" aria-label="Back to workers">
+        <mat-icon>arrow_back</mat-icon>
+      </a>
+      <app-user-avatar [name]="worker.name" [photoUrl]="worker.photoUrl" [size]="64" />
+      <div class="name-rating">
+        <h2>{{ worker.name }}</h2>
+        <app-rating-stars [stars]="worker.rating" />
+        <span class="review-count">{{ worker.reviewCount }} reviews</span>
+      </div>
+    </header>
+
+    <div class="stats-row">
+      <div class="stat">
+        <span class="value">{{ (worker.completionRate * 100).toFixed(0) }}%</span>
+        <span class="label">Completion</span>
+      </div>
+      <div class="stat">
+        <span class="value">{{ worker.reviewCount }}</span>
+        <span class="label">Jobs Done</span>
+      </div>
+      <div class="stat">
+        <span class="value">{{ worker.rating.toFixed(1) }}</span>
+        <span class="label">Rating</span>
+      </div>
+    </div>
+
+    <section class="skills-section">
+      <h3>Skills</h3>
+      <div class="skills-row">
+        @for (skill of worker.skills; track skill) {
+          <app-skill-chip [skill]="skill" />
+        }
+      </div>
+    </section>
+
+    <button mat-flat-button class="hire-btn" routerLink="/jobs/post">
+      Hire {{ worker.name.split(' ')[0] }}
+    </button>
+  </div>
+} @else {
+  <div class="centered"><mat-spinner diameter="40" /></div>
+}

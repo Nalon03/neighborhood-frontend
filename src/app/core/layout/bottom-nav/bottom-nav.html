@@ -1,0 +1,30 @@
+@if (authStore.isLoggedIn()) {
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <a routerLink="/jobs" routerLinkActive="active" aria-label="Browse jobs">
+      <mat-icon>work_outline</mat-icon>
+      <span>Jobs</span>
+    </a>
+
+    @if (authStore.isWorker()) {
+      <a routerLink="/workers/me" routerLinkActive="active" aria-label="My work">
+        <mat-icon>handyman</mat-icon>
+        <span>My Work</span>
+      </a>
+    } @else {
+      <a routerLink="/jobs/post" routerLinkActive="active" aria-label="Post a job">
+        <mat-icon>add_circle_outline</mat-icon>
+        <span>Post Job</span>
+      </a>
+    }
+
+    <a routerLink="/chat" routerLinkActive="active" aria-label="Messages">
+      <mat-icon>chat_bubble_outline</mat-icon>
+      <span>Chat</span>
+    </a>
+
+    <a routerLink="/profile" routerLinkActive="active" aria-label="My profile">
+      <mat-icon>account_circle</mat-icon>
+      <span>Profile</span>
+    </a>
+  </nav>
+}

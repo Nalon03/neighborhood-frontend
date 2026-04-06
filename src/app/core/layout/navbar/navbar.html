@@ -1,0 +1,20 @@
+<mat-toolbar color="primary">
+  <a routerLink="/" class="brand-name">NeighbourhoodLink</a>
+
+  <span class="flex-spacer"></span>
+
+  @if (authStore.isLoggedIn()) {
+    <button mat-icon-button routerLink="/chat" aria-label="Messages">
+      <mat-icon
+        [matBadge]="chatStore.unreadCount() || null"
+        matBadgeColor="warn"
+        matBadgeSize="small">
+        chat_bubble_outline
+      </mat-icon>
+    </button>
+
+    <button mat-icon-button routerLink="/profile" aria-label="My profile">
+      <mat-icon>account_circle</mat-icon>
+    </button>
+  }
+</mat-toolbar>

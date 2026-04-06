@@ -1,0 +1,40 @@
+.rate-worker {
+  padding: 1rem 0;
+
+  h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+}
+
+.star-row {
+  display: flex;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+}
+
+.star-btn {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: var(--mat-sys-outline);
+  padding: 0;
+  line-height: 1;
+  transition: color 0.15s;
+
+  &.selected {
+    color: #f59e0b; // amber-400 — universally understood star colour
+  }
+}
+
+.full-width {
+  width: 100%;
+}
+
+button[mat-flat-button] {
+  width: 100%;
+  height: 44px;
+  margin-top: 0.5rem;
+}

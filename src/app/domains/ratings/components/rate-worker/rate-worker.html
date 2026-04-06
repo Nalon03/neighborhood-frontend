@@ -1,0 +1,25 @@
+<div class="rate-worker">
+  <h3>Rate this worker</h3>
+
+  <div class="star-row" role="group" aria-label="Star rating">
+    @for (star of starValues; track star) {
+      <button
+        type="button"
+        class="star-btn"
+        [class.selected]="star <= selectedStars"
+        (click)="selectedStars = star"
+        [attr.aria-label]="star + ' star' + (star > 1 ? 's' : '')">
+        ★
+      </button>
+    }
+  </div>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Leave a comment (optional)</mat-label>
+    <textarea matInput [(ngModel)]="comment" name="comment" rows="2"></textarea>
+  </mat-form-field>
+
+  <button mat-flat-button (click)="onSubmit()" [disabled]="loading">
+    {{ loading ? 'Submitting…' : 'Submit Rating' }}
+  </button>
+</div>

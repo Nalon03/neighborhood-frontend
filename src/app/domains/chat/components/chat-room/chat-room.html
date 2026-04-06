@@ -1,0 +1,33 @@
+<div class="chat-room-page">
+  <header class="room-header">
+    <a mat-icon-button routerLink="/chat" aria-label="Back to messages">
+      <mat-icon>arrow_back</mat-icon>
+    </a>
+    <h2>Chat</h2>
+  </header>
+
+  <ul class="messages" role="list">
+    @for (msg of chatService.activeRoomMessages(); track msg.id) {
+      <li
+        class="message-bubble"
+        [class.own]="msg.senderId === authStore.user()?.id">
+        <p>{{ msg.content }}</p>
+        <span class="time">{{ msg.sentAt | timeAgo }}</span>
+      </li>
+    }
+  </ul>
+
+  <form class="message-input" (ngSubmit)="sendMessage()">
+    <mat-form-field appearance="outline" class="input-field">
+      <input
+        matInput
+        [(ngModel)]="messageText"
+        name="message"
+        placeholder="Type a message…"
+        autocomplete="off" />
+    </mat-form-field>
+    <button mat-icon-button type="submit" [disabled]="!messageText.trim()" aria-label="Send">
+      <mat-icon>send</mat-icon>
+    </button>
+  </form>
+</div>

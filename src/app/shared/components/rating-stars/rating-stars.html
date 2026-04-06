@@ -1,0 +1,8 @@
+<span class="rating-stars" [class.sm]="size() === 'sm'" [attr.aria-label]="stars() + ' out of 5 stars'">
+  @for (_ of filledArr(); track $index) {
+    <span class="star filled" aria-hidden="true">★</span>
+  }
+  @for (_ of emptyArr(); track $index) {
+    <span class="star empty" aria-hidden="true">★</span>
+  }
+</span>

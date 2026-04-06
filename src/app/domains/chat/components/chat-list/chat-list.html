@@ -1,0 +1,25 @@
+<div class="chat-list-page">
+  <h2>Messages</h2>
+
+  @if (chatService.loading()) {
+    <div class="centered"><mat-spinner diameter="40" /></div>
+  } @else if (chatService.rooms().length === 0) {
+    <div class="empty-state">
+      <mat-icon>chat_bubble_outline</mat-icon>
+      <p>No conversations yet.</p>
+    </div>
+  } @else {
+    <mat-list>
+      @for (room of chatService.rooms(); track room.id) {
+        <mat-list-item [routerLink]="['/chat', room.id]" class="room-item">
+          <mat-icon matListItemIcon>chat_bubble_outline</mat-icon>
+          <span matListItemTitle>Job #{{ room.jobId }}</span>
+          <span matListItemLine>
+            {{ room.lastMessage?.content ?? 'No messages yet' }}
+          </span>
+          <span matListItemMeta>{{ room.updatedAt | timeAgo }}</span>
+        </mat-list-item>
+      }
+    </mat-list>
+  }
+</div>

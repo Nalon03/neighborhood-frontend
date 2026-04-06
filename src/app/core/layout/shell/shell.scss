@@ -1,0 +1,15 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh; // dynamic viewport height — safe on mobile
+  overflow: hidden;
+  max-width: var(--app-max-width);
+  margin: 0 auto;
+}
+
+.shell-content {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: env(safe-area-inset-bottom); // iOS notch support
+}

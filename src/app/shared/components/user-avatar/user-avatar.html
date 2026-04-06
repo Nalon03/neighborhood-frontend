@@ -1,0 +1,17 @@
+@if (photoUrl()) {
+  <img
+    class="avatar"
+    [src]="photoUrl()"
+    [alt]="name()"
+    [style.width.px]="size()"
+    [style.height.px]="size()" />
+} @else {
+  <div
+    class="avatar initials"
+    [style.width.px]="size()"
+    [style.height.px]="size()"
+    [style.font-size.px]="size() * 0.38"
+    [attr.aria-label]="name()">
+    {{ initials() }}
+  </div>
+}

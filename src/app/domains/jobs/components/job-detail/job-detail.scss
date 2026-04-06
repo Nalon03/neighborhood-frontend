@@ -1,0 +1,56 @@
+.job-detail-page {
+  padding: 1rem;
+}
+
+.detail-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+
+  h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+}
+
+.info-card {
+  margin-bottom: 1.5rem;
+}
+
+.price-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.price {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--mat-sys-primary);
+}
+
+.description {
+  color: var(--mat-sys-on-surface-variant);
+  line-height: 1.5;
+}
+
+.status {
+  font-size: 0.9rem;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.matches-section h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.centered {
+  display: flex;
+  justify-content: center;
+  padding: 3rem;
+}

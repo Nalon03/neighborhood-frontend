@@ -1,0 +1,53 @@
+<div class="job-post-page">
+  <h2>Post a Job</h2>
+
+  <form (ngSubmit)="onSubmit()">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Job Title</mat-label>
+      <input matInput [(ngModel)]="title" name="title" placeholder="e.g. Need clothes washed" required />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Category</mat-label>
+      <mat-select [(ngModel)]="category" name="category">
+        @for (cat of categories; track cat.value) {
+          <mat-option [value]="cat.value">{{ cat.label }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Description</mat-label>
+      <textarea
+        matInput
+        [(ngModel)]="description"
+        name="description"
+        rows="3"
+        placeholder="Describe the task in detail…"
+        required></textarea>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Price (GHS)</mat-label>
+      <input matInput type="number" [(ngModel)]="price" name="price" min="1" required />
+      <mat-icon matSuffix>payments</mat-icon>
+    </mat-form-field>
+
+    <p class="field-label">Urgency</p>
+    <mat-button-toggle-group [(ngModel)]="urgency" name="urgency" class="full-width">
+      <mat-button-toggle value="normal">Normal</mat-button-toggle>
+      <mat-button-toggle value="urgent">Urgent (+priority)</mat-button-toggle>
+    </mat-button-toggle-group>
+
+    @if (jobsStore.error()) {
+      <p class="error-msg" role="alert">{{ jobsStore.error() }}</p>
+    }
+
+    <button
+      mat-flat-button
+      type="submit"
+      [disabled]="jobsStore.loading() || !title || !description">
+      {{ jobsStore.loading() ? 'Posting…' : 'Post Job' }}
+    </button>
+  </form>
+</div>

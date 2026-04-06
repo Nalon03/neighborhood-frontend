@@ -1,0 +1,13 @@
+.distance-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.8rem;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.pin-icon {
+  font-size: 0.9rem;
+  height: 0.9rem;
+  width: 0.9rem;
+}

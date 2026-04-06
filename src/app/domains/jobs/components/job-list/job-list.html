@@ -1,0 +1,48 @@
+<div class="job-list-page">
+  <header class="page-header">
+    <h2>Jobs Near You</h2>
+    <a mat-icon-button routerLink="/jobs/post" aria-label="Post a job">
+      <mat-icon>add</mat-icon>
+    </a>
+  </header>
+
+  @if (jobsService.loading()) {
+    <div class="centered">
+      <mat-spinner diameter="40" />
+    </div>
+  } @else if (jobsService.openJobs().length === 0) {
+    <div class="empty-state">
+      <mat-icon>work_off</mat-icon>
+      <p>No open jobs nearby yet.</p>
+      <a mat-flat-button routerLink="/jobs/post">Post the first job</a>
+    </div>
+  } @else {
+    <ul class="job-cards" role="list">
+      @for (job of jobsService.openJobs(); track job.id) {
+        <li>
+          <mat-card class="job-card" [routerLink]="['/jobs', job.id]">
+            <mat-card-header>
+              <mat-card-title>{{ job.title }}</mat-card-title>
+              <mat-card-subtitle>
+                GHS {{ job.price }}
+                @if (job.urgency === 'urgent') {
+                  <mat-chip class="urgent-chip">Urgent</mat-chip>
+                }
+              </mat-card-subtitle>
+            </mat-card-header>
+
+            <mat-card-content>
+              <p class="description">{{ job.description }}</p>
+              <div class="meta-row">
+                @if (job.distanceM !== undefined) {
+                  <app-distance-badge [distanceM]="job.distanceM" />
+                }
+                <span class="posted-at">{{ job.postedAt | timeAgo }}</span>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </li>
+      }
+    </ul>
+  }
+</div>

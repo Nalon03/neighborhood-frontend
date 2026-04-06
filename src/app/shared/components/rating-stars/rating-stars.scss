@@ -1,0 +1,21 @@
+.rating-stars {
+  display: inline-flex;
+  gap: 1px;
+}
+
+.star {
+  font-size: 1.1rem;
+  line-height: 1;
+
+  &.filled {
+    color: #f59e0b; // amber-400
+  }
+
+  &.empty {
+    color: var(--mat-sys-outline);
+  }
+}
+
+.sm .star {
+  font-size: 0.85rem;
+}

@@ -1,0 +1,47 @@
+@use '@angular/material' as mat;
+
+// Tailwind v4 — import theme tokens and utilities only.
+// Preflight (CSS reset) is intentionally skipped to avoid conflicts
+// with Angular Material's baseline component styles.
+@import 'tailwindcss/theme' layer(theme);
+@import 'tailwindcss/utilities' layer(utilities);
+
+html {
+  height: 100%;
+  @include mat.theme((
+    color: (
+      // Brand palette: warm teal primary (community / trust) with amber accent
+      primary: mat.$cyan-palette,
+      tertiary: mat.$orange-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+}
+
+body {
+  color-scheme: light;
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+  margin: 0;
+  height: 100%;
+}
+
+// ── Utility overrides ────────────────────────────────────────────────────────
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+a {
+  color: inherit;
+}
+
+// ── App-level layout tokens ──────────────────────────────────────────────────
+:root {
+  --app-max-width: 480px; // mobile-first; centred on wider screens
+  --app-bottom-nav-height: 60px;
+  --app-navbar-height: 56px;
+}
